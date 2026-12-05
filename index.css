@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --obsidian: #0B0B0D;
+    --charcoal: #121216;
+    --surface-elevated: #17171C;
+    --gold-primary: #D4AF37;
+    --gold-bright: #F5D061;
+    --gold-antique: #9E7B23;
+    --ivory: #F5EFE0;
+    --parchment-muted: #B8AE97;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: #0B0B0D;
+    color: #F5EFE0;
+  }
+
+  .font-display-en {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-arabic {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(135deg, #9E7B23 0%, #F5D061 45%, #D4AF37 70%, #FFF2B2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.28);
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-wave-bar {
+  animation: wavePulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-wave-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
